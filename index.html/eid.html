@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي نور ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&display=swap');
+
+        :root {
+            --primary: #ff4b72;
+            --primary-soft: #ff758c;
+            --accent: #ffb3c1;
+            --bg1: #fff5f6;
+            --bg2: #ffe0e6;
+            --text-dark: #2d1820;
+            --card-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* القلوب الطائرة في الخلفية */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 75, 114, 0.25);
+            animation: floatUp 8s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* الحاوية الرئيسية */
+        .app-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 75, 114, 0.15);
+            max-width: 500px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* هيدر الموقع */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Amiri', serif;
+            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #7a5c65;
+        }
+
+        /* شريط التنقل بين الواجهات (Tabs) */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 75, 114, 0.08);
+            padding: 6px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #7a5c65;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* محتوى الصفحات */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الواجهة الأولى: العداد والتاريخ */
+        .counter-box {
+            background: white;
+            border: 1px solid var(--accent);
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 75, 114, 0.05);
+        }
+
+        .counter-title {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .timer-digits {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-unit span:first-child {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .time-unit span:last-child {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .img-container {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-bottom: 15px;
+        }
+
+        .img-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .love-quote {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            text-align: center;
+            line-height: 1.8;
+            color: #4a2c35;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid var(--primary);
+        }
+
+        /* الواجهة الثانية: رسائل الحب والسر */
+        .letter-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            color: #3d242c;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            text-align: justify;
+        }
+
+        .lock-container {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px dashed var(--primary-soft);
+        }
+
+        .lock-container p {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        input[type="password"] {
+            padding: 10px 15px;
+            border: 2px solid #ffe0e6;
+            border-radius: 12px;
+            outline: none;
+            width: 60%;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-action {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-action:hover {
+            background: #e63960;
+        }
+
+        .secret-result {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff0f3;
+            border-radius: 12px;
+            color: var(--primary);
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1.8;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* الواجهة الثالثة: أمنياتنا وذكرياتنا */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .timeline-icon {
+            background: var(--bg1);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .timeline-text h4 {
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .timeline-text p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #aa8c95;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القلوب المتحركة -->
+    <div class="hearts-container" id="heartsBox"></div>
+
+    <div class="app-card">
+        <div class="header">
+            <h1>إلى أميرتي نور ❤️</h1>
+            <p>موطني، وملجئي، وأجمل حكاياتي</p>
+        </div>
+
+        <!-- أزرار التنقل بين الواجهات -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab1', this)">الرئيسية 🏠</button>
+            <button class="tab-btn" onclick="switchTab('tab2', this)">رسالتي 💌</button>
+            <button class="tab-btn" onclick="switchTab('tab3', this)">ذكرياتنا 📖</button>
+        </div>
+
+        <!-- الواجهة الأولى: الرئيسية والعداد -->
+        <div id="tab1" class="tab-content active">
+            <div class="counter-box">
+                <div class="counter-title">كل ثانية معك هي عمر كامل ينبض بالحياة:</div>
+                <div class="timer-digits">
+                    <div class="time-unit"><span id="days">00</span><span>يوم</span></div>
+                    <div class="time-unit"><span id="hours">00</span><span>ساعة</span></div>
+                    <div class="time-unit"><span id="minutes">00</span><span>دقيقة</span></div>
+                    <div class="time-unit"><span id="seconds">00</span><span>ثانية</span></div>
+                </div>
+            </div>
+
+            <div class="img-container">
+                <img src="1000776146.jpg" alt="ذكرانا الجميل">
+            </div>
+
+            <div class="love-quote">
+                "وجودكِ بجانبي يجعل العالم مكانًا دافئًا وقابلًا للحياة، أدامكِ الله لي شيئًا جميلاً لا ينتهي." ✨
+            </div>
+        </div>
+
+        <!-- الواجهة الثانية: الرسائل والسر -->
+        <div id="tab2" class="tab-content">
+            <div class="letter-card">
+                نوري الدافئ..❤️<br>
+                منذ ذلك اليوم الذي دخلتِ فيه حياتي، والتفاصيل الصغيرة أصبحت أبهى والأيام أدفأ. لم تكوني فقط خطيبتي وشريكة أيامي، بل كنتِ السكن الذي أهرع إليه من تعب العالم. شكراً لقلبك الذي يتسع لي دائماً، وضحكتك التي تجعل كل شيء بخير.
+            </div>
+
+            <div class="lock-container">
+                <p>🔒 هنا سر صغير بيننا، أدخلي كلمة السر لتفتحيه:</p>
+                <div class="input-group" id="inputSection">
+                    <input type="password" id="passInput" placeholder="تاريخ يومنا المميز">
+                    <button class="btn-action" onclick="checkPass()">افتحي</button>
+                </div>
+                <div id="secretResult" class="secret-result">
+                    05/04/2023.. ❤️<br>
+                    التاريخ الذي أشرقت فيه شمسكِ في عالمي.. أوعدكِ أن أظل أحبك، وأصونك، وأجعلكِ دائماً أميرة قلبي إلى الأبد! 💍✨
+                </div>
+            </div>
+        </div>
+
+        <!-- الواجهة الثالثة: محطات وذكريات -->
+        <div id="tab3" class="tab-content">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">01</div>
+                    <div class="timeline-text">
+                        <h4>بداية الحكاية 🌹</h4>
+                        <p>5 أبريل 2023 - اليوم الذي تغير فيه كل شيء للأنبل والأجمل.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">02</div>
+                    <div class="timeline-text">
+                        <h4>أول ضحكة من القلب ☕</h4>
+                        <p>اليوم الذي أدركت فيه أنني لا أريد مكاناً في هذا العالم سوى بجانبك.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">03</div>
+                    <div class="timeline-text">
+                        <h4>وعد العمر 💍</h4>
+                        <p>خطوة تلو الأخرى.. نحو بيت صغير يجمعنا وتفاصيل نبنيها بحب.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">04</div>
+                    <div class="timeline-text">
+                        <h4>المستقبل المنتظر ✨</h4>
+                        <p>القادم أجمل بكثير، لأننا سنمشي فيه يداً بيد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            صُنعت بحب وشغف خصيصاً لأجمل نور ✨
+        </div>
+    </div>
+
+    <script>
+        // التنقل بين الواجهات (Tabs)
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // العداد الزمني الحقيقي
+        const startDate = new Date("2023-04-05T00:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // كلمة السر
+        function checkPass() {
+            const val = document.getElementById("passInput").value;
+            if (val === "0504") {
+                document.getElementById("secretResult").style.display = "block";
+                document.getElementById("inputSection").style.display = "none";
+            } else {
+                alert("كلمة السر خاطئة يا أميرتي.. تذكري تاريخ يومنا المميز (0504) ❤️");
+            }
+        }
+
+        // توليد القلوب الطائرة في الخلفية
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.getElementById('heartsBox').appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
